@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@layer utilities {
+  @keyframes drill-vibrate {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    20% { transform: translate(calc(var(--drill-intensity, 0.5) * -2px), calc(var(--drill-intensity, 0.5) * 1.5px)) rotate(-0.5deg); }
+    40% { transform: translate(calc(var(--drill-intensity, 0.5) * 2px), calc(var(--drill-intensity, 0.5) * -1px)) rotate(0.4deg); }
+    60% { transform: translate(calc(var(--drill-intensity, 0.5) * -1.5px), calc(var(--drill-intensity, 0.5) * 2px)) rotate(-0.3deg); }
+    80% { transform: translate(calc(var(--drill-intensity, 0.5) * 1.5px), calc(var(--drill-intensity, 0.5) * -1.5px)) rotate(0.5deg); }
+  }
+
+  @keyframes drill-pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.3), inset 0 0 15px rgba(245, 158, 11, 0.1);
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+    50% {
+      box-shadow: 0 0 25px rgba(245, 158, 11, 0.7), inset 0 0 25px rgba(245, 158, 11, 0.3);
+      border-color: rgba(245, 158, 11, 0.9);
+    }
+  }
+
+  @keyframes earth-shockwave {
+    0% {
+      transform: scale(0.92);
+      opacity: 0.8;
+    }
+    100% {
+      transform: scale(1.4);
+      opacity: 0;
+    }
+  }
+
+  @keyframes steer-compass-sweep {
+    0% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+    100% { transform: rotate(-5deg); }
+  }
+
+  .animate-drill-vibrate {
+    animation: drill-vibrate var(--drill-speed, 0.12s) infinite linear;
+  }
+
+  .animate-drill-pulse {
+    animation: drill-pulse-glow var(--drill-glow-speed, 0.6s) infinite ease-in-out;
+  }
+
+  .animate-earth-wave {
+    animation: earth-shockwave var(--drill-shock-speed, 0.4s) infinite cubic-bezier(0.2, 0.8, 0.4, 1);
+  }
+}

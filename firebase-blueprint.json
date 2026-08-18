@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with inventory, drilling history, and daily login bonus state",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "walletAddress": { "type": "string" },
+        "mode": { "type": "string", "enum": ["guest", "miner"] },
+        "inventory": {
+          "type": "object",
+          "properties": {
+            "equippedBitId": { "type": "string" },
+            "ownedBitIds": { "type": "array", "items": { "type": "string" } },
+            "ownedUpgradeIds": { "type": "array", "items": { "type": "string" } },
+            "bitDurabilities": { "type": "object" }
+          }
+        },
+        "dailyBonus": {
+          "type": "object",
+          "properties": {
+            "lastClaimDate": { "type": "string" },
+            "lastClaimTimestamp": { "type": "number" },
+            "streakDays": { "type": "number" },
+            "totalClaimedCount": { "type": "number" },
+            "speedBoostExpiresAt": { "type": "number" },
+            "speedMultiplier": { "type": "number" }
+          }
+        },
+        "unclaimedRewardTokens": { "type": "number" },
+        "totalTokensEarned": { "type": "number" },
+        "totalClaimedDirectRpcTokens": { "type": "number" },
+        "lastClaimDirectRpcTimestamp": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastLoginAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid"]
+    }
+  }
+}

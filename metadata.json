@@ -1,0 +1,6 @@
+{
+  "name": "Penambangan Timah Bangka Belitung",
+  "description": "Game Faucet Interaktif Penambangan Timah ERC-20 di Kepulauan Bangka Belitung dengan Google Maps, Simulasi Fisika Pengeboran, dan Klaim Direct RPC.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
